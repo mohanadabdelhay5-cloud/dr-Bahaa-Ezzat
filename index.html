@@ -369,7 +369,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .qrbox{display:grid;place-items:center;background:#fff;border-radius:16px;padding:14px;border:1px solid var(--line)}
 .qrbox img{width:min(100%,240px);image-rendering:pixelated}
 .qrbox p{margin:8px 0 0;font-family:Amiri,serif;font-size:20px;text-align:center}
-.lnk{margin-top:12px;background:var(--bg);border-radius:14px;padding:12px;text-align:center}.lnk span{display:block;font-size:14px;color:var(--soft)}.lnk a#stlink{display:block;font-weight:700;color:var(--pri);text-decoration:underline;overflow-wrap:anywhere;margin:4px 0 10px;font-size:15px}
+.lnk{margin-top:12px;background:var(--bg);border-radius:14px;padding:12px;text-align:center}.mlink{font-weight:700;color:var(--pri);text-decoration:underline}
+.lnk span{display:block;font-size:14px;color:var(--soft)}.lnk a#stlink{display:block;font-weight:700;color:var(--pri);text-decoration:underline;overflow-wrap:anywhere;margin:4px 0 10px;font-size:15px}
 .hint2{font-size:14px;color:var(--soft);text-align:center;margin:8px 0 0}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media(max-width:400px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -382,7 +383,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
  <div class="card"><h3>صورة للحالة والستوري</h3><p class="d">صورة جاهزة فيها صورته ودعاء اليوم ورابط الصفحة. احفظها وحطها حالة على واتساب.</p>
   <img class="stat" id="stimg" alt="صورة حالة للدعاء لبهاء عزت">
   <div class="two"><button class="btn" id="stsave">حفظ الصورة</button><button class="btn ghost" id="stnew">دعاء آخر</button></div>
-  <div class="lnk"><span>رابط الصفحة، حطه مع الصورة في الحالة عشان الناس تضغط عليه:</span><a id="stlink" href="#"></a><div class="two"><button class="btn ghost" id="stcopy">نسخ الرابط</button><a class="btn wa" id="stwa" href="https://wa.me/">ابعت الرابط</a></div></div>
+  <div class="lnk"><span>اضغط على اللينك لفتح الصفحة، أو انسخه وحطه مع الصورة في الحالة:</span><a id="stlink" href="#"></a><div class="two"><button class="btn ghost" id="stcopy">نسخ الرابط</button><a class="btn wa" id="stwa" href="https://wa.me/">ابعت الرابط</a></div></div>
   <p class="hint2" id="sthint">لو الحفظ ما اشتغلش: اضغط مطولاً على الصورة واختار «حفظ الصورة».</p></div>
  <div class="card"><h3>ختمة جماعية على واتساب</h3><p class="d">ابعت القائمة في جروب العيلة أو الأصحاب، وكل واحد يكتب اسمه جنب جزء ويعيد إرسالها.</p>
   <div class="two"><a class="btn wa" id="khwa" href="https://wa.me/">إرسال قائمة الختمة</a><button class="btn ghost" id="khcp">نسخ القائمة</button></div></div>
@@ -501,7 +502,7 @@ $('rs').addEventListener('click',()=>{st.c[st.z]=0;S.set('tsb',st);tpaint();toas
 /* الصدقة والمشاركة */
 $('ways').innerHTML=[['سقيا ماء','كولدير في مسجد أو مدرسة، أو مياه للعمال في الشارع. أرشد النبي ﷺ سعد بن عبادة إلى الماء صدقةً عن أمه.'],['مصحف في مسجد','كل من يقرأ فيه يصله ثوابه بإذن الله.'],['إطعام','وجبة لمحتاج أو إفطار صائم باسمه.'],['علم يُنتفع به','كتاب نافع لطالب، أو علم تنشره بنيّة أن يكون أجره له.'],['مسجد','مساهمة في بناء أو فرش مسجد ولو بمبلغ صغير.'],['دعاء كل يوم','أقرب باب، وتقدر تبدأه من هذه الصفحة الآن.']].map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('');
 const MSG=`صدقة جارية عن روح المغفور له بإذن الله: دكتور بهاء عزت\nادخل واقرأ له الفاتحة، وادعُ له، وسبّح واهدِ ثوابها له:\n${URL_SITE}\nوانشرها، لعلها تكون في ميزان حسناتك وحسناته.`;
-$('msg').textContent=MSG;$('wa').href='https://wa.me/?text='+encodeURIComponent(MSG);$('cp').addEventListener('click',()=>copy(MSG));
+{const [a,b]=MSG.split(URL_SITE),m=$('msg'),l=document.createElement('a');m.textContent='';m.append(a);l.href=URL_SITE;l.textContent='لينك الدكتور بهاء عزت';l.className='mlink';m.append(l);m.append(b||'');}$('wa').href='https://wa.me/?text='+encodeURIComponent(MSG);$('cp').addEventListener('click',()=>copy(MSG));
 
 
 /* إهداء الثواب */
@@ -623,7 +624,7 @@ $('lgift').addEventListener('click',()=>hit('quran'));$('mulk').addEventListener
 $('shd').addEventListener('click',()=>{if(jz.includes(cur))hit('quran')});
 
 
-$('stlink').href=URL_SITE;$('stlink').textContent=URL_SITE;$('stcopy').addEventListener('click',()=>copy(URL_SITE));$('stwa').href='https://wa.me/?text='+encodeURIComponent('ادعوا لدكتور بهاء عزت بالرحمة والمغفرة:\n'+URL_SITE);
+$('stlink').href=URL_SITE;$('stlink').textContent='لينك الدكتور بهاء عزت';$('stcopy').addEventListener('click',()=>copy(URL_SITE));$('stwa').href='https://wa.me/?text='+encodeURIComponent('ادعوا لدكتور بهاء عزت بالرحمة والمغفرة:\n'+URL_SITE);
 $('qsess').addEventListener('click',()=>$('sopen').click());
 /* تمييز القسم الحالي في الشريط */
 const tabs=[...document.querySelectorAll('.tabs a')];
