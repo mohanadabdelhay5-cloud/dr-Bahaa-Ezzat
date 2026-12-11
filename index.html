@@ -122,14 +122,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 
 
 <style>
-.all{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.all{margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+@media(max-width:480px){.all{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .all div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 4px}
 .all b{display:block;font:700 clamp(20px,6vw,28px)/1.2 "IBM Plex Sans Arabic",sans-serif;color:var(--pri)}
 .all span{font-size:13px;color:var(--soft);line-height:1.4;display:block}
 .allh{margin:16px 0 0;font-weight:700;text-align:center;color:var(--ink)}
 </style>
 <p class="allh">كل زوار الصفحة حتى الآن</p>
-<div class="all" aria-live="polite"><div><b id="cPray">…</b><span>دعاء وترحّم</span></div><div><b id="cTsb">…</b><span>تسبيحة</span></div><div><b id="cQuran">…</b><span>سورة وجزء</span></div></div>
+<div class="all" aria-live="polite"><div><b id="cVisits">…</b><span>زيارة للصفحة</span></div><div><b id="cPray">…</b><span>دعاء وترحّم</span></div><div><b id="cTsb">…</b><span>تسبيحة</span></div><div><b id="cQuran">…</b><span>سورة وجزء</span></div></div>
 <div class="card today"><span class="tl">دعاء اليوم</span><p class="tt" id="tdua"></p><div class="acts2"><button class="btn soft" id="tamen">آمين</button><button class="btn ghost" id="tcopy">نسخ</button></div></div>
 
 <style>
@@ -619,14 +620,37 @@ $('lgift').addEventListener('click',()=>{S.set('mulk',S.get('mulk',0)+1);lpaint(
 $('mulk').addEventListener('ended',()=>{S.set('mulk',S.get('mulk',0)+1);lpaint();toast('أتممت سورة الملك، تقبّل الله منك')});
 
 
-/* العداد المشترك لكل الزوار */
+/* العداد المشترك لكل الزوار — يحفظ آخر رقم، ويعيد المحاولة، ولا يضيع أي ضغطة */
 const NS='dr-bahaa-ezzat',API='https://abacus.jasoncameron.dev';
-const fmt=v=>n(Number(v||0).toLocaleString('en-US')).replace(/,/g,'٬');
-const shown={pray:0,tsb:0,quran:0},ids={pray:'cPray',tsb:'cTsb',quran:'cQuran'},mult={pray:1,tsb:33,quran:1};
-const show=k=>{$(ids[k]).textContent=fmt(shown[k]*mult[k])};
-const getC=k=>fetch(`${API}/get/${NS}/${k}`).then(r=>r.ok?r.json():{value:0}).then(j=>{shown[k]=j.value||0;show(k)}).catch(()=>{$(ids[k]).textContent='—'});
-['pray','tsb','quran'].forEach(getC);
-const last={};const hit=k=>{const t=Date.now();if(last[k]&&t-last[k]<1500)return;last[k]=t;shown[k]++;show(k);fetch(`${API}/hit/${NS}/${k}`).then(r=>r.json()).then(j=>{if(j.value){shown[k]=j.value;show(k)}}).catch(()=>{})};
+const KEYS=['visits','pray','tsb','quran'],ids={visits:'cVisits',pray:'cPray',tsb:'cTsb',quran:'cQuran'},mult={visits:1,pray:1,tsb:33,quran:1};
+const fmt=v=>n(Math.round(v).toLocaleString('en-US')).replace(/,/g,'٬');
+let srv=S.get('srv',{}),pend=S.get('pend',{});
+const show=k=>{const v=(srv[k]||0)+(pend[k]||0);const el=$(ids[k]);if(srv[k]==null&&!pend[k]){el.textContent='…';return}el.textContent=fmt(v*mult[k])};
+const showAll=()=>KEYS.forEach(show);showAll();
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let blockedUntil=0;
+const call=async(path)=>{for(let t=0;t<3;t++){
+  if(Date.now()<blockedUntil)await sleep(blockedUntil-Date.now());
+  const c=new AbortController(),to=setTimeout(()=>c.abort(),9000);
+  try{const r=await fetch(API+path,{signal:c.signal,cache:'no-store'});clearTimeout(to);
+   if(r.status===404)return{value:0};
+   if(r.status===429){const ra=+r.headers.get('Retry-After')||10;blockedUntil=Date.now()+ra*1000;continue}
+   if(r.ok)return await r.json();
+  }catch(e){clearTimeout(to)}
+  await sleep(1500*(t+1));}
+ return null};
+const refresh=async()=>{for(const k of KEYS){const j=await call(`/get/${NS}/${k}`);if(j&&typeof j.value==='number'){srv[k]=Math.max(j.value,0);S.set('srv',srv);show(k)}}};
+let flushing=false;
+const flush=async()=>{if(flushing)return;flushing=true;
+ try{for(const k of KEYS){while((pend[k]||0)>0){const j=await call(`/hit/${NS}/${k}`);if(!j||typeof j.value!=='number')return;
+   pend[k]--;S.set('pend',pend);srv[k]=Math.max(srv[k]||0,j.value);S.set('srv',srv);show(k);await sleep(350)}}}
+ finally{flushing=false}};
+const last={};
+const hit=k=>{const t=Date.now();if(k!=='visits'&&last[k]&&t-last[k]<1200)return;last[k]=t;pend[k]=(pend[k]||0)+1;S.set('pend',pend);show(k);flush()};
+(()=>{const d=today(),lv=S.get('lastVisit','');if(lv!==d){S.set('lastVisit',d);hit('visits')}})();
+refresh().then(flush);
+setInterval(()=>{if(document.visibilityState==='visible')refresh().then(flush)},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')flush()});
 $('pr').addEventListener('click',()=>hit('pray'));
 $('tamen').addEventListener('click',()=>hit('pray'));
 $('dl').addEventListener('click',e=>{if(e.target.closest('.amen'))hit('pray')});
