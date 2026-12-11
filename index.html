@@ -34,7 +34,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 </head><body>
 
 <style>
-.top{text-align:center;padding:16px 16px 6px;background:linear-gradient(180deg,#e6f1f8,var(--bg))}
+.top{position:relative;text-align:center;padding:16px 16px 6px;background:linear-gradient(180deg,#e6f1f8,var(--bg))}
+.fs{position:absolute;top:10px;left:10px;display:flex;gap:4px}.fs button{width:40px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .salli{font-family:Amiri,serif;font-size:17px;color:var(--soft);margin:0}
 .ayah{font-family:"Amiri Quran",Amiri,serif;font-size:21px;line-height:2.1;margin:2px 0 0;color:var(--pri)}
 .ayah small{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;color:var(--soft)}
@@ -71,7 +72,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .hadith p{font-family:Amiri,serif;font-size:20px;line-height:1.9;margin:0}
 .hadith small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
 </style>
-<header class="top">
+<header class="top"><div class="fs" role="group" aria-label="حجم الخط"><button id="fsm" aria-label="تصغير الخط">أ−</button><button id="fsp" aria-label="تكبير الخط">أ+</button></div>
 <p class="salli">صلِّ على النبي ﷺ</p>
 <p class="ayah">﴿يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ۝ ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً﴾ <small>الفجر ٢٧–٢٨</small></p>
 </header>
@@ -122,15 +123,36 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 
 
 <style>
-.all{margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
-@media(max-width:480px){.all{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tog{margin-top:16px;text-align:center}
+.all{margin-top:10px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;text-align:center}
+.all>div{grid-column:span 2}.all>.big{grid-column:span 3;background:var(--pri2)!important;border-color:transparent!important}
+.all .big b{font-size:clamp(28px,8vw,38px)!important}
+.all b.up{animation:up .8s ease}
+@keyframes up{30%{transform:scale(1.18);color:var(--gold)}}
+.goal{margin-top:14px;text-align:start}.gl{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;color:var(--soft);font-weight:600}
+.goal .prog{height:12px;margin:6px 0 0}.goal .prog i{background:linear-gradient(90deg,var(--gold),#e2c574)}
+.mine{margin:12px 0 0;font-size:15px;color:var(--ink);background:#fffaf0;border-radius:12px;padding:8px 10px}
+.gshare{width:100%;margin-top:12px;background:#1f8a57}
+.refl{margin:8px 0 0;font-size:14.5px;color:var(--soft)}.refl b{color:var(--pri);font-size:17px}
 .all div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 4px}
 .all b{display:block;font:700 clamp(20px,6vw,28px)/1.2 "IBM Plex Sans Arabic",sans-serif;color:var(--pri)}
 .all span{font-size:13px;color:var(--soft);line-height:1.4;display:block}
-.allh{margin:16px 0 0;font-weight:700;text-align:center;color:var(--ink)}
+.allh{margin:0;font-weight:700;text-align:center;color:var(--ink);font-family:Amiri,serif;font-size:22px}
 </style>
-<p class="allh">كل زوار الصفحة حتى الآن</p>
-<div class="all" aria-live="polite"><div><b id="cVisits">…</b><span>زيارة للصفحة</span></div><div><b id="cPray">…</b><span>دعاء وترحّم</span></div><div><b id="cTsb">…</b><span>تسبيحة</span></div><div><b id="cQuran">…</b><span>سورة وجزء</span></div></div>
+<div class="card tog">
+ <p class="allh">مع بعض لروحه: كل زوار الصفحة</p>
+ <div class="all" aria-live="polite">
+  <div class="big"><b id="cPray">…</b><span>ترحّم عليه</span></div>
+  <div class="big"><b id="cDua">…</b><span>دعاء له</span></div>
+  <div><b id="cTsb">…</b><span>تسبيحة</span></div>
+  <div><b id="cQuran">…</b><span>سورة وجزء</span></div>
+  <div><b id="cVisits">…</b><span>زيارة</span></div>
+ </div>
+ <div class="goal"><div class="gl"><span id="gtxt">الهدف التالي</span><span id="gpc"></span></div><div class="prog"><i id="gbar"></i></div></div>
+ <p class="mine" id="mine"></p>
+ <a class="btn wa gshare" id="gshare" href="https://wa.me/">ساعدنا نوصل للهدف: ابعت الصفحة</a>
+ <p class="refl" id="refl"></p>
+</div>
 <div class="card today"><span class="tl">دعاء اليوم</span><p class="tt" id="tdua"></p><div class="acts2"><button class="btn soft" id="tamen">آمين</button><button class="btn ghost" id="tcopy">نسخ</button></div></div>
 
 <style>
@@ -151,6 +173,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 </section>
 </main>
 
+
+<style>
+.fri{display:none;margin:14px 0 0;background:#f1f8f4;border:1px solid #cfe5da;border-radius:20px;padding:14px 16px}
+.fri.on{display:block}.fri b{display:block;font-family:Amiri,serif;font-size:23px;color:#1f6b4c}
+.fri p{margin:2px 0 10px;font-size:15px;color:#3c515c;line-height:1.8}
+.rem{margin:12px 0 0;display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.rem div{flex:1}.rem b{display:block;font-size:16px}.rem span{display:block;font-size:14px;color:var(--soft);line-height:1.6}
+.rem .btn{flex:none;min-height:44px;padding:8px 14px;font-size:15px}
+</style>
+<main class="wrap">
+<div class="fri" id="fri"><b>اليوم يوم الجمعة</b><p>فيه ساعة إجابة، وأرجاها آخر ساعة قبل المغرب، فخصّص له دعوة فيها. ومن السنة قراءة سورة الكهف يوم الجمعة، فاقرأها واهدِ ثوابها له.</p><a class="btn soft" href="https://quran.com/18" style="width:100%">اقرأ سورة الكهف</a></div>
+<div class="rem"><div><b>ذكّرني أدعيله كل يوم</b><span>يضيف تذكير يومي في تقويم موبايلك الساعة ٩ بالليل، فيه رابط الصفحة.</span></div><a class="btn" id="remind" href="#" download="تذكير-الدعاء-لدكتور-بهاء.ics">ذكّرني</a></div>
+</main>
 <style>
 .rajab{margin:18px 0 0;background:linear-gradient(135deg,#fff8e6,#fffdf6);border:1px solid #ecd9a5;border-radius:20px;padding:16px 18px}
 .rajab b{display:block;font-family:Amiri,serif;font-size:24px;color:#8a6a1f}
@@ -398,6 +433,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   <img class="stat" id="stimg" alt="صورة حالة للدعاء لبهاء عزت">
   <div class="two"><button class="btn" id="stsave">حفظ الصورة</button><button class="btn ghost" id="stnew">دعاء آخر</button></div>
   <div class="lnk"><span>اضغط على اللينك لفتح الصفحة، أو انسخه وحطه مع الصورة في الحالة:</span><a id="stlink" href="#"></a><div class="two"><button class="btn ghost" id="stcopy">نسخ الرابط</button><a class="btn wa" id="stwa" href="https://wa.me/">ابعت الرابط</a></div></div>
+  <p class="refl" id="refl2" style="text-align:center"></p>
   <p class="hint2" id="sthint">لو الحفظ ما اشتغلش: اضغط مطولاً على الصورة واختار «حفظ الصورة».</p></div>
  <div class="card"><h3>ختمة جماعية على واتساب</h3><p class="d">ابعت القائمة في جروب العيلة أو الأصحاب، وكل واحد يكتب اسمه جنب جزء ويعيد إرسالها.</p>
   <div class="two"><a class="btn wa" id="khwa" href="https://wa.me/">إرسال قائمة الختمة</a><button class="btn ghost" id="khcp">نسخ القائمة</button></div></div>
@@ -424,6 +460,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 
 <script>{
 const URL_SITE='https://mohanadabdelhay5-cloud.github.io/dr-Bahaa-Ezzat/';
+let RID='';try{RID=localStorage.getItem('bahaa_rid')||'';if(!/^[a-z0-9]{8}$/.test(RID)){RID=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('');localStorage.setItem('bahaa_rid',RID)}}catch(e){RID='guest000'}
+const SHARE=URL_SITE+'?r='+RID;
 const $=id=>document.getElementById(id);
 const AR='٠١٢٣٤٥٦٧٨٩',n=x=>String(x).replace(/\d/g,d=>AR[d]);
 const S={get(k,d){try{const v=localStorage.getItem('bahaa_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bahaa_'+k,JSON.stringify(v))}catch(e){}}};
@@ -493,7 +531,7 @@ let jz=S.get('juz',[]),cur=0;const sh=$('sh');
 const jdraw=()=>{$('juz').innerHTML=Array.from({length:30},(_,i)=>`<button data-j="${i+1}" class="${jz.includes(i+1)?'done':''}" aria-label="الجزء ${i+1}">${n(i+1)}</button>`).join('');
  $('kn').textContent=n(jz.length)+' / ٣٠';$('kbar').style.width=(jz.length/30*100)+'%'};
 jdraw();
-$('juz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.j;$('sht').textContent='الجزء '+n(cur);$('sha').href='https://quran.com/juz/'+cur;$('shw').href='https://wa.me/?text='+encodeURIComponent('أنا هقرأ الجزء '+n(cur)+' من القرآن عن روح المغفور له بإذن الله دكتور بهاء عزت، مين ياخد جزء تاني؟ اختار جزءك وعلّم عليه هنا:\n'+URL_SITE);$('shd').textContent=jz.includes(cur)?'إلغاء العلامة':'تمّت قراءته';sh.classList.add('on')});
+$('juz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.j;$('sht').textContent='الجزء '+n(cur);$('sha').href='https://quran.com/juz/'+cur;$('shw').href='https://wa.me/?text='+encodeURIComponent('أنا هقرأ الجزء '+n(cur)+' من القرآن عن روح المغفور له بإذن الله دكتور بهاء عزت، مين ياخد جزء تاني؟ اختار جزءك وعلّم عليه هنا:\n'+SHARE);$('shd').textContent=jz.includes(cur)?'إلغاء العلامة':'تمّت قراءته';sh.classList.add('on')});
 $('shd').addEventListener('click',()=>{const had=jz.includes(cur);jz=had?jz.filter(x=>x!==cur):[...jz,cur];S.set('juz',jz);jdraw();sh.classList.remove('on');if(!had)toast(jz.length===30?'ختمة كاملة، تقبّل الله منك':'تقبّل الله منك')});
 $('shc').addEventListener('click',()=>sh.classList.remove('on'));
 sh.addEventListener('click',e=>{if(e.target===sh)sh.classList.remove('on')});
@@ -515,8 +553,12 @@ $('rs').addEventListener('click',()=>{st.c[st.z]=0;S.set('tsb',st);tpaint();toas
 
 /* الصدقة والمشاركة */
 $('ways').innerHTML=[['سقيا ماء','كولدير في مسجد أو مدرسة، أو مياه للعمال في الشارع. أرشد النبي ﷺ سعد بن عبادة إلى الماء صدقةً عن أمه.'],['مصحف في مسجد','كل من يقرأ فيه يصله ثوابه بإذن الله.'],['إطعام','وجبة لمحتاج أو إفطار صائم باسمه.'],['علم يُنتفع به','كتاب نافع لطالب، أو علم تنشره بنيّة أن يكون أجره له.'],['مسجد','مساهمة في بناء أو فرش مسجد ولو بمبلغ صغير.'],['دعاء كل يوم','أقرب باب، وتقدر تبدأه من هذه الصفحة الآن.']].map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('');
-const MSG=`صدقة جارية عن روح المغفور له بإذن الله: دكتور بهاء عزت\nادخل واقرأ له الفاتحة، وادعُ له، وسبّح واهدِ ثوابها له:\n${URL_SITE}\nوانشرها، لعلها تكون في ميزان حسناتك وحسناته.`;
-{const [a,b]=MSG.split(URL_SITE),m=$('msg'),l=document.createElement('a');m.textContent='';m.append(a);l.href=URL_SITE;l.textContent='لينك الدكتور بهاء عزت';l.className='mlink';m.append(l);m.append(b||'');}$('wa').href='https://wa.me/?text='+encodeURIComponent(MSG);$('cp').addEventListener('click',()=>copy(MSG));
+let MSG='';
+const buildMsg=(c)=>{const extra=c&&c.pray?`\nترحّم عليه حتى الآن ${c.pray} مرة، ودعا له ${c.dua} دعاء، والعدد بيزيد بفضل الله. شارك أنت كمان:`:'';
+ MSG=`صدقة جارية عن روح المغفور له بإذن الله: دكتور بهاء عزت${extra}\nادخل واقرأ له الفاتحة، وادعُ له، وسبّح واهدِ ثوابها له:\n${SHARE}\nوانشرها، لعلها تكون في ميزان حسناتك وحسناته.`;
+ const [a,b]=MSG.split(SHARE),m=$('msg'),l=document.createElement('a');m.textContent='';m.append(a);l.href=SHARE;l.textContent='لينك الدكتور بهاء عزت';l.className='mlink';m.append(l);m.append(b||'');
+ $('wa').href='https://wa.me/?text='+encodeURIComponent(MSG);};
+buildMsg();$('cp').addEventListener('click',()=>copy(MSG));
 
 
 /* إهداء الثواب */
@@ -554,7 +596,7 @@ const dayN=(()=>{const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),
 let ti=((dayN%D.length)+D.length)%D.length;
 $('tdua').textContent=D[ti][0];
 $('tamen').addEventListener('click',()=>{am[ti]=(am[ti]||0)+1;S.set('amen2',am);dpaint();vib(20);toast('آمين، تقبّل الله منك')});
-$('tcopy').addEventListener('click',()=>copy(D[ti][0]+'\n\nادعُ لبهاء عزت: '+URL_SITE));
+$('tcopy').addEventListener('click',()=>copy(D[ti][0]+'\n\nادعُ لبهاء عزت: '+SHARE));
 
 /* جلسة دقيقتين */
 let sp=0,sc=0;const so=$('so');const SD=[ti,(ti+3)%D.length,(ti+6)%D.length];
@@ -578,7 +620,7 @@ $('snext').addEventListener('click',()=>{if(sp>=STEPS-1){S.set('sess',S.get('ses
  vib(20);sp++;sdraw()});
 
 /* قائمة الختمة لواتساب */
-const KH='ختمة قرآن عن روح المغفور له بإذن الله دكتور بهاء عزت\nاكتب اسمك جنب الجزء اللي هتقرأه وابعت القائمة تاني:\n'+Array.from({length:30},(_,i)=>`الجزء ${n(i+1)}: `).join('\n')+'\n\nاقرأ الجزء من هنا وادعُ له:\n'+URL_SITE;
+const KH='ختمة قرآن عن روح المغفور له بإذن الله دكتور بهاء عزت\nاكتب اسمك جنب الجزء اللي هتقرأه وابعت القائمة تاني:\n'+Array.from({length:30},(_,i)=>`الجزء ${n(i+1)}: `).join('\n')+'\n\nاقرأ الجزء من هنا وادعُ له:\n'+SHARE;
 $('khwa').href='https://wa.me/?text='+encodeURIComponent(KH);$('khcp').addEventListener('click',()=>copy(KH));
 
 /* QR */
@@ -622,11 +664,20 @@ $('mulk').addEventListener('ended',()=>{S.set('mulk',S.get('mulk',0)+1);lpaint()
 
 /* العداد المشترك لكل الزوار — يحفظ آخر رقم، ويعيد المحاولة، ولا يضيع أي ضغطة */
 const NS='dr-bahaa-ezzat',API='https://abacus.jasoncameron.dev';
-const KEYS=['visits','pray','tsb','quran'],ids={visits:'cVisits',pray:'cPray',tsb:'cTsb',quran:'cQuran'},mult={visits:1,pray:1,tsb:33,quran:1};
+const KEYS=['visits','pray','dua','tsb','quran'],ids={visits:'cVisits',pray:'cPray',dua:'cDua',tsb:'cTsb',quran:'cQuran'},mult={visits:1,pray:1,dua:1,tsb:33,quran:1};
 const fmt=v=>n(Math.round(v).toLocaleString('en-US')).replace(/,/g,'٬');
-let srv=S.get('srv',{}),pend=S.get('pend',{});
-const show=k=>{const v=(srv[k]||0)+(pend[k]||0);const el=$(ids[k]);if(srv[k]==null&&!pend[k]){el.textContent='…';return}el.textContent=fmt(v*mult[k])};
-const showAll=()=>KEYS.forEach(show);showAll();
+let srv=S.get('srv',{}),pend=S.get('pend',{});const shownV={};
+const val=k=>(srv[k]||0)+(pend[k]||0);
+const GOALS=[100,250,500,1000,2500,5000,10000,25000,50000,100000,250000,500000,1000000];
+const extras=()=>{const p=val('pray'),d=val('dua'),tot=p+d,g=GOALS.find(x=>x>tot)||tot*2,pg=GOALS[GOALS.indexOf(g)-1]||0;
+ $('gtxt').textContent=`الهدف التالي: ${fmt(g)} ترحّم ودعاء`;$('gpc').textContent=`${fmt(tot)} من ${fmt(g)}`;$('gbar').style.width=Math.min(100,(tot-pg)/(g-pg)*100)+'%';
+ const mp=S.get('pray',0),md=Object.values(S.get('amen2',{})).reduce((a,b)=>a+b,0);
+ $('mine').textContent=(mp||md)?`مساهمتك أنت: ترحّمت ${n(mp)} مرة، ودعوت ${n(md)} دعاء. جزاك الله خيراً`:'ابدأ أنت: اضغط زرار الترحّم، وكل ضغطة بتزوّد الرقم لكل الناس';
+ $('gshare').href='https://wa.me/?text='+encodeURIComponent(`ترحّم الناس على دكتور بهاء عزت ${fmt(p)} مرة ودعوا له ${fmt(d)} دعاء، وهدفنا نوصل لـ ${fmt(g)}. ادخل وترحّم عليه وادعُ له:\n${SHARE}`);
+ buildMsg({pray:fmt(p),dua:fmt(d)});};
+const show=k=>{const el=$(ids[k]);if(srv[k]==null&&!pend[k]){el.textContent='…';return}const v=val(k);
+ if(shownV[k]!=null&&v>shownV[k]){el.classList.remove('up');void el.offsetWidth;el.classList.add('up')}shownV[k]=v;el.textContent=fmt(v*mult[k]);if(k==='pray'||k==='dua')extras()};
+const showAll=()=>{KEYS.forEach(show);extras()};showAll();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let blockedUntil=0;
 const call=async(path)=>{for(let t=0;t<3;t++){
@@ -648,21 +699,41 @@ const flush=async()=>{if(flushing)return;flushing=true;
 const last={};
 const hit=k=>{const t=Date.now();if(k!=='visits'&&last[k]&&t-last[k]<1200)return;last[k]=t;pend[k]=(pend[k]||0)+1;S.set('pend',pend);show(k);flush()};
 (()=>{const d=today(),lv=S.get('lastVisit','');if(lv!==d){S.set('lastVisit',d);hit('visits')}})();
-refresh().then(flush);
+refresh().then(flush).then(refRun);
+async function refRun(){try{const rp=new URLSearchParams(location.search).get('r');
+ if(rp&&/^[a-z0-9]{8}$/.test(rp)&&rp!==RID&&!S.get('refd_'+rp,false)){const j=await call(`/hit/${NS}/r-${rp}`);if(j&&typeof j.value==='number')S.set('refd_'+rp,true)}
+ if(rp)history.replaceState(null,'',location.pathname+location.hash);
+ const m=await call(`/get/${NS}/r-${RID}`);const c=m&&typeof m.value==='number'?m.value:S.get('myref',0);S.set('myref',c);showRef(c)}catch(e){}}
+function showRef(c){$('refl').innerHTML=c?`دخل الصفحة من رابطك أنت: <b>${n(c)}</b> ${c===1?'شخص':'أشخاص'}، وكل دعاء منهم في ميزانك بإذن الله`:'كل مشاركة من الأزرار بتحمل رابط خاص بيك، وهنا هتشوف كام واحد دخل الصفحة بسببك';
+ const r2=$('refl2');if(r2)r2.innerHTML=$('refl').innerHTML}
+showRef(S.get('myref',0));
 setInterval(()=>{if(document.visibilityState==='visible')refresh().then(flush)},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')flush()});
 $('pr').addEventListener('click',()=>hit('pray'));
-$('tamen').addEventListener('click',()=>hit('pray'));
-$('dl').addEventListener('click',e=>{if(e.target.closest('.amen'))hit('pray')});
-$('gnext').addEventListener('click',()=>{if(gi>0&&gi<=D.length&&ov.classList.contains('on'))hit('pray')});
+$('tamen').addEventListener('click',()=>hit('dua'));
+$('dl').addEventListener('click',e=>{if(e.target.closest('.amen'))hit('dua')});
+$('gnext').addEventListener('click',()=>{if(gi>0&&gi<=D.length&&ov.classList.contains('on'))hit('dua')});
+$('snext').addEventListener('click',()=>{if(sp>=3&&sp<=5&&so.classList.contains('on'))hit('dua')});
 let tsbSince=0;$('tap').addEventListener('click',()=>{tsbSince++;if(tsbSince>=33){tsbSince=0;hit('tsb')}});
 $('sl').addEventListener('click',e=>{if(e.target.closest('.read-done'))hit('quran')});
 $('lgift').addEventListener('click',()=>hit('quran'));$('mulk').addEventListener('ended',()=>hit('quran'));
 $('shd').addEventListener('click',()=>{if(jz.includes(cur))hit('quran')});
 
 
-$('stlink').href=URL_SITE;$('stlink').textContent='لينك الدكتور بهاء عزت';$('stcopy').addEventListener('click',()=>copy(URL_SITE));$('stwa').href='https://wa.me/?text='+encodeURIComponent('ادعوا لدكتور بهاء عزت بالرحمة والمغفرة:\n'+URL_SITE);
+$('stlink').href=SHARE;$('stlink').textContent='لينك الدكتور بهاء عزت';$('stcopy').addEventListener('click',()=>copy(SHARE));$('stwa').href='https://wa.me/?text='+encodeURIComponent('ادعوا لدكتور بهاء عزت بالرحمة والمغفرة:\n'+SHARE);
 $('qsess').addEventListener('click',()=>$('sopen').click());
+
+/* حجم الخط */
+let zf=S.get('zoom',1);const applyZ=()=>{document.body.style.zoom=zf};applyZ();
+$('fsp').addEventListener('click',()=>{zf=Math.min(1.4,+(zf+.1).toFixed(2));S.set('zoom',zf);applyZ()});
+$('fsm').addEventListener('click',()=>{zf=Math.max(.9,+(zf-.1).toFixed(2));S.set('zoom',zf);applyZ()});
+/* الجمعة */
+if(new Date().getDay()===5)$('fri').classList.add('on');
+/* تذكير يومي في التقويم */
+{const d=new Date(),p2=x=>String(x).padStart(2,'0'),ds=`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}`;
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sadaqa//ar','BEGIN:VEVENT','UID:bahaa-'+RID+'@sadaqa','DTSTAMP:'+ds+'T000000Z','DTSTART:'+ds+'T210000','RRULE:FREQ=DAILY','DURATION:PT10M','SUMMARY:ادعُ لدكتور بهاء عزت','DESCRIPTION:اللهم ارحمه واغفر له. افتح الصفحة: '+SHARE,'URL:'+SHARE,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:ادعُ لدكتور بهاء عزت','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ $('remind').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+ $('remind').addEventListener('click',()=>toast('افتح الملف وأضفه للتقويم'));}
 /* تمييز القسم الحالي في الشريط */
 const tabs=[...document.querySelectorAll('.tabs a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tabs.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){const r=a.parentElement;r.scrollTo({left:a.offsetLeft-r.clientWidth/2+a.offsetWidth/2})}})}}),{rootMargin:'-40% 0px -55% 0px'});
