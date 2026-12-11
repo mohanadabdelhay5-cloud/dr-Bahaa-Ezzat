@@ -64,12 +64,43 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <p class="salli">صلِّ على النبي ﷺ</p>
 <p class="ayah">﴿يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ۝ ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً﴾ <small>الفجر ٢٧–٢٨</small></p>
 </header>
+<style>
+.tabs{position:sticky;top:0;z-index:20;background:rgba(244,248,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:0}
+.tabs .row{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:760px;margin:0 auto;scrollbar-width:none}
+.tabs a{flex:none;text-decoration:none;min-height:42px;display:flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px}
+.tabs a.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+</style>
+<nav class="tabs" aria-label="أقسام الصفحة"><div class="row">
+<a href="#listen">استمع</a><a href="#tasbeeh">التسبيح</a><a href="#wird">ورد اليوم</a><a href="#duas">الأدعية</a><a href="#quran">القرآن</a><a href="#khatma">الختمة</a><a href="#tips">نصائح</a><a href="#share">انشرها</a><a href="#sadaqa">صدقة ومشاركة</a>
+</div></nav>
 <main class="wrap">
 <section class="hero">
 <div class="arch"><img src="photo.jpg" alt="صورة دكتور بهاء عزت"></div>
 <p class="lbl">صدقة جارية عن روح المغفور له بإذن الله</p>
 <h1>دكتور بهاء عزت</h1>
 <p class="rh">رحمه الله وغفر له وجعل قبره روضة من رياض الجنة</p>
+
+<style>
+.adv{margin:16px 0 0;background:#fffaf0;border:1px solid #ecd9a5;border-radius:18px;padding:14px 16px;text-align:start}
+.adv b{display:block;color:#8a6a1f;font-size:17px}
+.adv p{margin:4px 0 0;font-size:15.5px;line-height:1.8;color:#3c515c}
+.qk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.qk a,.qk button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;padding:8px 4px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;font:600 14px/1.3 "IBM Plex Sans Arabic",sans-serif;color:var(--ink);cursor:pointer;text-align:center}
+.qk svg{width:28px;height:28px;color:var(--pri)}
+.qk .main{background:var(--pri);color:#fff;border-color:var(--pri)}.qk .main svg{color:#fff}
+@media(max-width:360px){.qk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="adv"><b>نصيحة: ادعُ له مع كل حاجة تعملها</b><p>أفضل ما يصل للميت هو الدعاء، وهو يصله بلا خلاف. فلو سبّحت، أو قرأت، أو سمعت سورة الملك، أو تصدّقت، اختم بدعاء له ولو بكلمة: «اللهم ارحم بهاء واغفر له».</p></div>
+<div class="qk">
+ <a class="main" href="#tasbeeh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2.2 2.4"/><path d="M12 16.5V21m-2 0h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>سبّح له</a>
+ <a href="#duas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-2.5-8-6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 3.5C20 15 16 18.5 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>ادعُ له</a>
+ <a href="#listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zm13 0h3v6h-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>سورة الملك</a>
+ <a href="#quran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zm0 0v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>اقرأ الفاتحة</a>
+ <button type="button" id="qsess"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v4l3 2M10 2h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>جلسة دقيقتين</button>
+ <a href="#wird"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>ورد اليوم</a>
+ <a href="#khatma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 5v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>الختمة</a>
+ <a href="#share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8M14 8l4 4-4 4M6 5H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>انشرها</a>
+</div>
 <div class="pray">
  <button class="btn big" id="pr">اضغط وقل: اللهم ارحمه واغفر له</button>
  <p class="said" id="said" aria-live="polite"></p>
@@ -106,15 +137,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 </section>
 </main>
 
-<style>
-.tabs{position:sticky;top:0;z-index:20;background:rgba(244,248,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:18px}
-.tabs .row{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:760px;margin:0 auto;scrollbar-width:none}
-.tabs a{flex:none;text-decoration:none;min-height:42px;display:flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px}
-.tabs a.on{background:var(--pri);color:#fff;border-color:var(--pri)}
-</style>
-<nav class="tabs" aria-label="أقسام الصفحة"><div class="row">
-<a href="#listen">استمع</a><a href="#tasbeeh">التسبيح</a><a href="#wird">ورد اليوم</a><a href="#duas">الأدعية</a><a href="#quran">القرآن</a><a href="#khatma">الختمة</a><a href="#tips">نصائح</a><a href="#share">انشرها</a><a href="#sadaqa">صدقة ومشاركة</a>
-</div></nav>
 <style>
 .rajab{margin:18px 0 0;background:linear-gradient(135deg,#fff8e6,#fffdf6);border:1px solid #ecd9a5;border-radius:20px;padding:16px 18px}
 .rajab b{display:block;font-family:Amiri,serif;font-size:24px;color:#8a6a1f}
@@ -602,6 +624,7 @@ $('shd').addEventListener('click',()=>{if(jz.includes(cur))hit('quran')});
 
 
 $('stlink').href=URL_SITE;$('stlink').textContent=URL_SITE;$('stcopy').addEventListener('click',()=>copy(URL_SITE));$('stwa').href='https://wa.me/?text='+encodeURIComponent('ادعوا لدكتور بهاء عزت بالرحمة والمغفرة:\n'+URL_SITE);
+$('qsess').addEventListener('click',()=>$('sopen').click());
 /* تمييز القسم الحالي في الشريط */
 const tabs=[...document.querySelectorAll('.tabs a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tabs.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){const r=a.parentElement;r.scrollTo({left:a.offsetLeft-r.clientWidth/2+a.offsetWidth/2})}})}}),{rootMargin:'-40% 0px -55% 0px'});
